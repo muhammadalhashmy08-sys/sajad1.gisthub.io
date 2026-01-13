@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Center | مركز الباركود</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body class="barcode-page-bg">
+
+    <div class="barcode-wrapper">
+        <div class="tabs">
+            <button id="genTab" class="tab-btn active" onclick="toggleTab('gen')">توليد QR</button>
+            <button id="scanTab" class="tab-btn" onclick="toggleTab('scan')">ماسح الكاميرا</button>
+        </div>
+
+        <div id="generator-section" class="tab-content active">
+            <div class="glass-card">
+                <input type="text" id="qrText" class="modern-input" placeholder="اكتب النص لتحويله لباركود...">
+                <button class="btn btn-primary w-100" onclick="createQR()">إنشاء كود الآن</button>
+                <div id="qr-result-box"></div>
+            </div>
+        </div>
+
+        <div id="scanner-section" class="tab-content">
+            <div class="glass-card">
+                <div id="interactive-reader"></div>
+                <div id="scan-feedback" class="feedback">بانتظار مسح كود...</div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-btn">⬅ العودة للمشفر</a>
+    </div>
+
+    <script src="barcode-logic.js"></script>
+</body>
+</html>
